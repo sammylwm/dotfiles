@@ -28,6 +28,10 @@ bind.add("super + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "
 bind.add("super + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 bind.add("super + SHIFT + T", hl.dsp.window.float({ action = "toggle" }))
 bind.add("super + W", hl.dsp.group.toggle())
+for i = 1, 9 do
+	bind.add("alt + " .. i, hl.dsp.group.active({ index = i }))
+end
+
 bind.add("SUPER + P", function()
 	hl.dispatch(hl.dsp.window.float({
 		action = "set",
