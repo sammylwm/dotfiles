@@ -26,3 +26,6 @@ for _, filename in ipairs(config_files) do
 	local config_module = string.match(filename, "(.+)%.lua$")
 	require(module_name .. "." .. config_module)
 end
+
+require(module_name .. ".binds.binds")
+require(module_name .. ".binds.pencil")
