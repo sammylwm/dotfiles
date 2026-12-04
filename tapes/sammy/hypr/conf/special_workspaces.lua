@@ -1,5 +1,5 @@
 local workspace_programs = {
-	["special:vpn"] = "AmneziaVPN",
+	["special:vpn"] = "hiddify",
 	["special:tg"] = "materialgram",
 	["special:music"] = "ghostty -e ymusic",
 	["special:localsend"] = "localsend",
