@@ -13,21 +13,21 @@ return {
 	lazy = true,
 	cmd = { "Codex", "CodexToggle" },
 
-	keys = {
-		{
-			"<A-c>",
-			toggle_codex,
-			desc = "Toggle Codex popup or side-panel",
-			mode = { "n", "t" },
-		},
-		{
-			"<A-с>",
-			toggle_codex,
-			desc = "Toggle Codex popup or side-panel (Russian layout)",
-			mode = { "n", "t" },
-		},
-	},
-
+	-- keys = {
+	-- 	{
+	-- 		"<A-c>",
+	-- 		toggle_codex,
+	-- 		desc = "Toggle Codex popup or side-panel",
+	-- 		mode = { "n", "t" },
+	-- 	},
+	-- 	{
+	-- 		"<A-с>",
+	-- 		toggle_codex,
+	-- 		desc = "Toggle Codex popup or side-panel (Russian layout)",
+	-- 		mode = { "n", "t" },
+	-- 	},
+	-- },
+	--
 	opts = {
 		keymaps = {
 			toggle = nil,
