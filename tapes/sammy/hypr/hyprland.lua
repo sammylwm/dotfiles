@@ -8,3 +8,4 @@ hl.on("hyprland.start", function()
 end)
 
 require("conf")
+-- require("prism")
