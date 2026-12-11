@@ -1,51 +1,82 @@
-vim.api.nvim_create_user_command("Repl", function(opts)
-	if not vim.bo.modifiable then
-		print("Buffer is not modifiable")
-		return
-	end
-
-	local old = opts.fargs[1]
-	local new = opts.fargs[2]
-
-	if not old or not new then
-		print('Usage: :Repl "old text" "new text"')
-		return
-	end
-
-	if old == "" then
-		print("Old text cannot be empty")
-		return
-	end
-
-	local first = opts.range == 0 and 0 or opts.line1 - 1
-	local last = opts.range == 0 and vim.api.nvim_buf_line_count(0) or opts.line2
-	local lines = vim.api.nvim_buf_get_lines(0, first, last, false)
-	local text = table.concat(lines, "\n")
-	local parts = {}
-	local position = 1
-	local count = 0
-
-	while true do
-		local start_pos, end_pos = text:find(old, position, true)
-		if not start_pos then
-			parts[#parts + 1] = text:sub(position)
+local function parse_args(s)
+	local args, i, n = {}, 1, #s
+	while i <= n do
+		while i <= n and s:sub(i, i):match("%s") do
+			i = i + 1
+		end
+		if i > n then
 			break
 		end
+		local buf = {}
+		if s:sub(i, i) == '"' or s:sub(i, i) == "'" then
+			local q = s:sub(i, i)
+			i = i + 1
+			while i <= n and s:sub(i, i) ~= q do
+				buf[#buf + 1] = s:sub(i, i)
+				i = i + 1
+			end
+			i = i + 1
+		else
+			while i <= n and not s:sub(i, i):match("%s") do
+				local c = s:sub(i, i)
+				if c == "\\" and i < n then
+					i = i + 1
+					c = s:sub(i, i)
+				end
+				buf[#buf + 1] = c
+				i = i + 1
+			end
+		end
+		args[#args + 1] = table.concat(buf)
+	end
+	return args
+end
 
-		parts[#parts + 1] = text:sub(position, start_pos - 1)
+vim.api.nvim_create_user_command("Repl", function(opts)
+	if not vim.bo.modifiable then
+		vim.notify("Buffer is not modifiable", vim.log.levels.WARN)
+		return
+	end
+
+	local args = parse_args(opts.args)
+	local old, new = args[1], args[2]
+	if not old or new == nil then
+		vim.notify('Usage: :Repl "old text" "new text" ("" to delete)', vim.log.levels.WARN)
+		return
+	end
+	if old == "" then
+		vim.notify("Old text cannot be empty", vim.log.levels.WARN)
+		return
+	end
+
+	local whole = opts.range == 0
+	local first = whole and 0 or (opts.line1 - 1)
+	local last = whole and vim.api.nvim_buf_line_count(0) or opts.line2
+	local text = table.concat(vim.api.nvim_buf_get_lines(0, first, last, false), "\n")
+
+	local parts, pos, count = {}, 1, 0
+	while true do
+		local sp, ep = text:find(old, pos, true)
+		if not sp then
+			parts[#parts + 1] = text:sub(pos)
+			break
+		end
+		parts[#parts + 1] = text:sub(pos, sp - 1)
 		parts[#parts + 1] = new
-		position = end_pos + 1
+		pos = ep + 1
 		count = count + 1
 	end
 
 	if count > 0 then
 		local result = table.concat(parts)
-		local result_lines = vim.split(result, "\n", { plain = true })
-		vim.api.nvim_buf_set_lines(0, first, last, false, result_lines)
+		if result ~= text then
+			vim.api.nvim_buf_set_lines(0, first, last, false, vim.split(result, "\n", { plain = true }))
+		end
 	end
 
-	print("Replaced " .. count .. " occurrence(s)")
+	vim.notify(("Replaced %d occurrence(s)"):format(count))
 end, {
-	nargs = 2,
+	nargs = "*",
 	range = true,
+	desc = "Replace old text with new text (no range = whole buffer)",
 })
