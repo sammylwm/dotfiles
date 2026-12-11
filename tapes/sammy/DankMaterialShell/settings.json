@@ -625,7 +625,7 @@
       ],
       "rightWidgets": [
         {
-          "id": "amneziaControl",
+          "id": "hiddifyControl",
           "enabled": true
         },
         {

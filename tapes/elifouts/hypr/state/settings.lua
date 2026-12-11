@@ -1,57 +1,46 @@
 return {
     ["animation"] = {
-        ["curve"] = { 0.31, 0.9, 0.85, 1 },
+        ["curve"] = { 0.5, 0.25, 0.47, 1.03 },
         ["preset"] = "custom",
-        ["speed"] = 2.5,
-        ["window"] = "popin 60%",
+        ["speed"] = 1.2,
+        ["window"] = "gnomed",
         ["workspace"] = "slidefadevert",
     },
     ["bar"] = {
         ["kind"] = "quickshell",
     },
-    ["colors"] = {
-        ["theme"] = "dark/gruvbox",
-    },
     ["config"] = {
-        ["animations"] = {
-            ["enabled"] = true,
-        },
         ["decoration"] = {
-            ["active_opacity"] = 0.85,
+            ["active_opacity"] = 1,
             ["blur"] = {
+                ["brightness"] = 0.5,
+                ["contrast"] = 0.2,
                 ["enabled"] = true,
+                ["noise"] = 0.045,
+                ["passes"] = 8,
+                ["popups"] = true,
+                ["size"] = 20,
+                ["vibrancy"] = 0.2,
             },
             ["dim_inactive"] = true,
-            ["dim_strength"] = 0.25,
+            ["dim_strength"] = 0.2,
             ["glow"] = {
                 ["enabled"] = false,
             },
-            ["inactive_opacity"] = 0.7,
-            ["motion_blur"] = {
-                ["enabled"] = false,
-            },
-            ["rounding"] = 3,
-            ["rounding_power"] = 5,
+            ["inactive_opacity"] = 1,
+            ["rounding"] = 6,
             ["shadow"] = {
-                ["enabled"] = true,
-                ["range"] = 1,
-                ["render_power"] = 4,
-                ["scale"] = 1,
-                ["sharp"] = true,
+                ["enabled"] = false,
+                ["range"] = 0,
             },
         },
         ["general"] = {
-            ["border_size"] = 0,
-            ["gaps_in"] = 11,
-            ["gaps_out"] = 0,
-            ["gaps_workspaces"] = 0,
+            ["gaps_in"] = 1,
+            ["gaps_out"] = 2,
         },
     },
     ["quickshell"] = {
-        ["style"] = "experimental",
-    },
-    ["utilities"] = {
-        ["animations"] = false,
+        ["style"] = "zen",
     },
     ["wallpaper"] = {
         ["path"] = "$HOME/wallpapers/library/catppuccin/cat-04.png",

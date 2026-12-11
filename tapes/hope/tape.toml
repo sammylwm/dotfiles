@@ -5,11 +5,11 @@ desc = "-"
 [hooks]
 insert = [
 	"hyprctl reload", 
-	"nohup qs -c hope > /tmp/hope-shell.log 2>&1 < /dev/null &",
+	"nohup qs -c hope-shell > /tmp/hope-shell.log 2>&1 < /dev/null &",
 	"awww-daemon &",
 ]
 eject = [
+	"qs kill -c hope-shell",
 	"hyprctl reload",
-	"qs kill -c hope || true",
 	"awww kill"
 ]

@@ -24,12 +24,15 @@
     "enabled": true
   },
   "happControl": {
-    "enabled": true
+    "enabled": false
   },
   "converter": {
     "enabled": true
   },
   "amneziaControl": {
+    "enabled": false
+  },
+  "hiddifyControl": {
     "enabled": true
   }
 }
