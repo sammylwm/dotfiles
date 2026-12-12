@@ -10,6 +10,8 @@ local lazy_opts = {
 		{ import = "lazyvim.plugins.extras.lang.python" },
 		{ import = "lazyvim.plugins.extras.lang.clangd" },
 		{ import = "lazyvim.plugins.extras.lang.dart" },
+		{ "duxlabs-dev/base46", lazy = true, opts = {} },
+		{ "LazyVim/LazyVim", opts = { colorscheme = "dms" } },
 	},
 	install = { colorscheme = { "catppuccin", "tokyonight" } },
 	checker = { enabled = true, notify = false },
