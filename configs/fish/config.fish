@@ -18,4 +18,10 @@ end
 fish_add_path ~/.local/bin
 mise activate fish | source
 
+if test -S "$XDG_RUNTIME_DIR/bitwarden-ssh.sock"
+    set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/bitwarden-ssh.sock"
+else if test -S "$HOME/.bitwarden-ssh-agent.sock"
+    set -gx SSH_AUTH_SOCK "$HOME/.bitwarden-ssh-agent.sock"
+end
+
 set -gx PYTHONPYCACHEPREFIX ~/.cache/pycache
