@@ -1,3 +1,0 @@
-import "style/boot"
-
-BootShell {}
