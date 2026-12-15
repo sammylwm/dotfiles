@@ -2,8 +2,9 @@ local config_home = vim.env.XDG_CONFIG_HOME
 if not config_home or config_home == "" then
 	config_home = vim.fs.joinpath(vim.env.HOME, ".config")
 end
+local is_server = vim.fn.filereadable(vim.fs.joinpath(config_home, "nvim-server")) == 1
 local dms_settings = vim.fs.joinpath(config_home, "DankMaterialShell", "settings.json")
-local use_dms = vim.fn.executable("dms") == 1 and vim.fn.filereadable(dms_settings) == 1
+local use_dms = not is_server and vim.fn.executable("dms") == 1 and vim.fn.filereadable(dms_settings) == 1
 
 local lazy_opts = {
 	spec = {
@@ -13,10 +14,21 @@ local lazy_opts = {
 		{ import = "lazyvimx.extras.motions.langmapper" },
 		{ import = "lazyvimx.extras.motions.sibling-swap" },
 		{ import = "lazyvimx.extras.motions.sibling-move" },
-		{ import = "lazyvimx.extras.lang.qml" },
-		{ import = "lazyvim.plugins.extras.lang.python" },
-		{ import = "lazyvim.plugins.extras.lang.clangd" },
-		{ import = "lazyvim.plugins.extras.lang.dart" },
+		is_server and {
+			{ "neovim/nvim-lspconfig", enabled = false },
+			{ "mason-org/mason.nvim", enabled = false },
+			{ "mason-org/mason-lspconfig.nvim", enabled = false },
+			{ "stevearc/conform.nvim", enabled = false },
+			{ "folke/lazydev.nvim", enabled = false },
+			{ "mfussenegger/nvim-lint", enabled = false },
+		} or {
+			{ import = "lazyvimx.extras.lang.qml" },
+			{ import = "lazyvim.plugins.extras.lang.python" },
+			{ import = "lazyvim.plugins.extras.lang.clangd" },
+			{ import = "lazyvim.plugins.extras.lang.dart" },
+			{ import = "lazyvim.plugins.extras.lang.json" },
+			{ import = "lazyvim.plugins.extras.lang.vue" },
+		},
 		{ "duxlabs-dev/base46", lazy = true, opts = {} },
 		{ "LazyVim/LazyVim", opts = { colorscheme = use_dms and "dms" or "tokyonight" } },
 	},
