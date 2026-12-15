@@ -1,3 +1,10 @@
+local config_home = vim.env.XDG_CONFIG_HOME
+if not config_home or config_home == "" then
+	config_home = vim.fs.joinpath(vim.env.HOME, ".config")
+end
+local dms_settings = vim.fs.joinpath(config_home, "DankMaterialShell", "settings.json")
+local use_dms = vim.fn.executable("dms") == 1 and vim.fn.filereadable(dms_settings) == 1
+
 local lazy_opts = {
 	spec = {
 		{ "lazyvimx/nvim", name = "lazyvimx", import = "lazyvimx.boot" },
@@ -11,7 +18,7 @@ local lazy_opts = {
 		{ import = "lazyvim.plugins.extras.lang.clangd" },
 		{ import = "lazyvim.plugins.extras.lang.dart" },
 		{ "duxlabs-dev/base46", lazy = true, opts = {} },
-		{ "LazyVim/LazyVim", opts = { colorscheme = "dms" } },
+		{ "LazyVim/LazyVim", opts = { colorscheme = use_dms and "dms" or "tokyonight" } },
 	},
 	install = { colorscheme = { "catppuccin", "tokyonight" } },
 	checker = { enabled = true, notify = false },
