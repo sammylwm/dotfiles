@@ -30,6 +30,9 @@ ueberzug_scale  = 1
 ueberzug_offset = [ 0, 0, 0, 0 ]
 
 [opener]
+rnote = [
+	{ run = "rnote %s1", desc = "Rnote", for = "linux", orphan = true },
+]
 edit = [
 	{ run = "${EDITOR:-vi} %s", desc = "$EDITOR",      for = "unix", block = true },
 	{ run = "code %s",          desc = "code",         for = "windows", orphan = true },
@@ -66,6 +69,7 @@ download = [
 
 [open]
 rules = [
+	{ url = "*.rnote", use = [ "rnote", "open", "reveal" ] },
 	# Folder
 	{ url = "*/", use = [ "edit", "open", "reveal" ] },
 	# Text

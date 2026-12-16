@@ -383,3 +383,8 @@ run = "plugin mount"
 on = ["g", "u"]
 run = "cd /run/media/$USER"
 desc = "Go to USB drives"
+
+[[mgr.prepend_keymap]]
+on = "T"
+run = '''shell --orphan 'ghostty --gtk-single-instance=false --working-directory="$PWD"' '''
+desc = "Open terminal here"
