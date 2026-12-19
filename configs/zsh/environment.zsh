@@ -1,0 +1,12 @@
+(( ${+EDITOR} )) || export EDITOR=nvim
+(( ${+ANDROID_HOME} )) || export ANDROID_HOME=$HOME/Android/Sdk
+(( ${+ANDROID_SDK_ROOT} )) || export ANDROID_SDK_ROOT=$HOME/Android/Sdk
+(( ${+CHROME_EXECUTABLE} )) || export CHROME_EXECUTABLE=/usr/bin/chromium
+(( ${+PYTHONPYCACHEPREFIX} )) || export PYTHONPYCACHEPREFIX=$HOME/.cache/pycache
+(( ${+PODMAN_COMPOSE_PROVIDER} )) || export PODMAN_COMPOSE_PROVIDER=podman-compose
+(( ${+QML2_IMPORT_PATH} )) || export QML2_IMPORT_PATH=/usr/lib/qt6/qml
+(( ${+QML_IMPORT_PATH} )) || export QML_IMPORT_PATH=/usr/lib/qt6/qml
+(( ${+QT_QPA_PLAFTORM} )) || export QT_QPA_PLAFTORM=xcb
+(( ${+TCL_LIBRARY} )) || export TCL_LIBRARY=/usr/lib/tcl8.6
+(( ${+TK_LIBRARY} )) || export TK_LIBRARY=/usr/lib/tk8.6
+(( ${+VSSCRIPT_PATH} )) || export VSSCRIPT_PATH=/usr/lib/python3.14/site-packages/vapoursynth/libvsscript.so
