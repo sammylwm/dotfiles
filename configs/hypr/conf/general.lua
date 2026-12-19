@@ -29,6 +29,10 @@ hl.config({
 			xray = false,
 			popups = true,
 		},
+		wobble = {
+			enabled = true,
+			intensity = 0.12,
+		},
 		shadow = {
 			enabled = true,
 			range = 15,
@@ -43,6 +47,12 @@ hl.config({
 	},
 	dwindle = {
 		preserve_split = true,
+	},
+	scrolling = {
+		column_width = 0.6,
+		focus_fit_method = 0,
+		follow_focus = 1,
+		wrap_focus = true,
 	},
 	master = {
 		mfact = 0.5,

@@ -25,7 +25,29 @@ bind.mod("SUPER", {
 })
 
 -- === Window Management ===
+local scrolling_rules = {}
+
+local function toggle_scrolling()
+	local workspace = hl.get_active_workspace()
+	if not workspace or workspace.special then
+		return
+	end
+
+	local name = workspace.addressable_name
+	local rule = scrolling_rules[name]
+	if rule then
+		rule:set_enabled(not rule:is_enabled())
+	else
+		scrolling_rules[name] = hl.workspace_rule({ workspace = name, layout = "scrolling" })
+	end
+end
+
 bind.mod("SUPER", {
+	{ "I", toggle_scrolling, { description = "Toggle scrolling layout" } },
+	{ "left", hl.dsp.layout("focus l"), { repeating = true } },
+	{ "right", hl.dsp.layout("focus r"), { repeating = true } },
+	{ "mouse_up", hl.dsp.layout("focus l") },
+	{ "mouse_down", hl.dsp.layout("focus r") },
 	{ "Q", hl.dsp.window.close(), { dont_inhibit = true } },
 	{ "F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), { dont_inhibit = true } },
 	{ "W", hl.dsp.group.toggle() },
@@ -38,6 +60,8 @@ bind.mod("SUPER", {
 })
 
 bind.mod("SUPER + SHIFT", {
+	{ "left", hl.dsp.layout("swapcol l") },
+	{ "right", hl.dsp.layout("swapcol r") },
 	{ "F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }) },
 	{ "T", hl.dsp.window.float({ action = "toggle" }) },
 })
@@ -68,6 +92,7 @@ bind.group("brightnessctl set", { locked = true, repeating = true }, {
 
 -- === Touchpad Gestures ===
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+hl.gesture({ fingers = 4, direction = "horizontal", action = "scroll_move" })
 
 -- === Move/resize windows with mainMod + LMB/RMB and dragging ===
 bind.mod("SUPER", {
