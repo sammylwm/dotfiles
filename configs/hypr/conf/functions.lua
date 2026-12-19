@@ -12,4 +12,21 @@ function M.add(keys, action, opts)
 	end
 end
 
+function M.group(command, opts, bindings)
+	for _, binding in ipairs(bindings) do
+		local keys, args, overrides = binding[1], binding[2], binding[3]
+		local options = {}
+
+		for k, v in pairs(opts or {}) do
+			options[k] = v
+		end
+
+		for k, v in pairs(overrides or {}) do
+			options[k] = v
+		end
+
+		M.add(keys, hl.dsp.exec_cmd(command .. " " .. args), options)
+	end
+end
+
 return M

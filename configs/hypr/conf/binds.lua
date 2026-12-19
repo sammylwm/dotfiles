@@ -52,25 +52,24 @@ bind.add("SUPER + P", function()
 end)
 
 -- === Audio Controls ===
-bind.add(
-	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ -l 1"),
-	{ locked = true, repeating = true }
-)
-bind.add(
-	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
-	{ locked = true, repeating = true }
-)
-bind.add("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
-bind.add("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
-bind.add({ "XF86AudioPlay", "KP_Add" }, hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-bind.add({ "XF86AudioNext", "KP_Subtract" }, hl.dsp.exec_cmd("playerctl next"), { locked = true })
-bind.add({ "XF86AudioPrev", "KP_Multiply" }, hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+bind.group("wpctl", { locked = true }, {
+	{ "XF86AudioRaiseVolume", "set-volume @DEFAULT_AUDIO_SINK@ 5%+ -l 1", { repeating = true } },
+	{ "XF86AudioLowerVolume", "set-volume @DEFAULT_AUDIO_SINK@ 5%-", { repeating = true } },
+	{ "XF86AudioMute", "set-mute @DEFAULT_AUDIO_SINK@ toggle" },
+	{ "XF86AudioMicMute", "set-mute @DEFAULT_AUDIO_SOURCE@ toggle" },
+})
+
+bind.group("playerctl -p ymusic", { locked = true }, {
+	{ { "XF86AudioPlay", "KP_Add" }, "play-pause" },
+	{ { "XF86AudioNext", "KP_Subtract" }, "next" },
+	{ { "XF86AudioPrev", "KP_Multiply" }, "previous" },
+})
 
 -- === Brightness Controls ===
-bind.add("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"), { locked = true, repeating = true })
-bind.add("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { locked = true, repeating = true })
+bind.group("brightnessctl set", { locked = true, repeating = true }, {
+	{ "XF86MonBrightnessUp", "5%+" },
+	{ "XF86MonBrightnessDown", "5%-" },
+})
 
 -- === Touchpad Gestures ===
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
