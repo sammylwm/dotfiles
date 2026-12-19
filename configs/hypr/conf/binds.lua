@@ -51,12 +51,15 @@ bind.mod("SUPER", {
 	{ "Q", hl.dsp.window.close(), { dont_inhibit = true } },
 	{ "F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), { dont_inhibit = true } },
 	{ "W", hl.dsp.group.toggle() },
-	{ "P", bind.sequence({
-		hl.dsp.window.float({ action = "set" }),
-		hl.dsp.window.resize({ x = 720, y = 405 }),
-		hl.dsp.window.pin({ action = "toggle" }),
-		hl.dsp.window.alter_zorder({ mode = "top" }),
-	}) },
+	{
+		"P",
+		bind.sequence({
+			hl.dsp.window.float({ action = "set" }),
+			hl.dsp.window.resize({ x = 720, y = 405 }),
+			hl.dsp.window.pin({ action = "toggle" }),
+			hl.dsp.window.alter_zorder({ mode = "top" }),
+		}),
+	},
 })
 
 bind.mod("SUPER + SHIFT", {
