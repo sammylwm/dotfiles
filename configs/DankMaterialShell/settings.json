@@ -277,7 +277,18 @@
   "browserPickerViewMode": "grid",
   "browserUsageHistory": {},
   "appPickerViewMode": "grid",
-  "filePickerUsageHistory": {},
+  "filePickerUsageHistory": {
+    "org.neovim.nvim": {
+      "count": 1,
+      "lastUsed": 1797634095388,
+      "name": "Neovim"
+    },
+    "libreoffice-writer": {
+      "count": 2,
+      "lastUsed": 1797657634553,
+      "name": "LibreOffice Writer"
+    }
+  },
   "sortAppsAlphabetically": false,
   "appLauncherGridColumns": 4,
   "spotlightCloseNiriOverview": true,

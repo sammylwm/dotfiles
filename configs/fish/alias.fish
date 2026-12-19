@@ -14,7 +14,7 @@ alias logout="hyprshutdown"
 alias nano="nvim"
 alias nv='nvim $argv.lua'
 alias yay="paru"
-alias sshp="ssh root@lednevs.ru"
+alias sshp="mosh root@lednevs.ru"
 alias dmr_run="uv run --env-file dev.env polytech_api/manage.py runserver"
 
 # Birthday Calendar: upload AAB and only "What's new" to Closed testing (Alpha)
