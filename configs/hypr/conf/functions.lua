@@ -1,14 +1,43 @@
 local M = {}
 
-function M.add(keys, action, opts)
+local function register(keys, action, opts, prefix)
 	if type(keys) == "string" then
-		keys = string.gsub(keys, "super", "SUPER")
-		hl.bind(keys, action, opts)
-	elseif type(keys) == "table" then
-		for _, key in ipairs(keys) do
-			key = string.gsub(key, "super", "SUPER")
-			hl.bind(key, action, opts)
+		keys = { keys }
+	end
+
+	for _, key in ipairs(keys) do
+		local combo = (prefix .. key):gsub("super", "SUPER")
+		hl.bind(combo, action, opts)
+	end
+end
+
+function M.add(keys, action, opts)
+	register(keys, action, opts, "")
+end
+
+function M.mod(mod, bindings)
+	for _, binding in ipairs(bindings) do
+		local keys, action, opts = binding[1], binding[2], binding[3]
+		if type(action) == "string" then
+			action = hl.dsp.exec_cmd(action)
 		end
+		register(keys, action, opts, mod .. " + ")
+	end
+end
+
+function M.sequence(actions)
+	return function()
+		for _, action in ipairs(actions) do
+			hl.dispatch(action)
+		end
+	end
+end
+
+function M.numbers(mod, count, make_action, opts)
+	assert(count >= 1 and count <= 10 and count % 1 == 0, "count must be an integer from 1 to 10")
+	for i = 1, count do
+		local action, options = make_action(i)
+		M.add(mod .. " + " .. (i % 10), action, options or opts)
 	end
 end
 

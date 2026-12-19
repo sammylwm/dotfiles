@@ -1,54 +1,49 @@
 local bind = require("conf.functions")
 
-for i = 1, 9 do
-	bind.add("super + " .. i, hl.dsp.focus({ workspace = i }), { dont_inhibit = true })
-	bind.add("super + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
-end
+bind.numbers("SUPER", 10, function(i)
+	return hl.dsp.focus({ workspace = i }), i < 10 and { dont_inhibit = true } or nil
+end)
 
-bind.add("super + 0", hl.dsp.focus({ workspace = 10 }))
-bind.add("super + SHIFT + 0", hl.dsp.window.move({ workspace = 10 }))
+bind.numbers("SUPER + SHIFT", 10, function(i)
+	return hl.dsp.window.move({ workspace = i })
+end)
+
 -- === Application Launchers ===
-bind.add({ "super + T", "super + return" }, hl.dsp.exec_cmd("ghostty"))
-bind.add("super + B", hl.dsp.exec_cmd("zen-browser"))
--- bind.add("super + R", hl.dsp.exec_cmd("hyprlauncher"))
-bind.add("SUPER + E", hl.dsp.exec_cmd("ghostty -e yazi"), { description = "ghostty -e yazi" })
+bind.mod("SUPER", {
+	{ { "T", "return" }, "ghostty" },
+	{ "B", "zen-browser" },
+	-- { "R", "hyprlauncher" },
+	{ "E", "ghostty -e yazi", { description = "ghostty -e yazi" } },
+})
 
 -- === DMS-Shell ===
--- bind.add("SUPER + O", hl.dsp.exec_cmd("dms ipc call dankdash wallpaper"), { description = "Wallpaper Browser" })
-bind.add("SUPER + O", hl.dsp.exec_cmd("skwd-wall-v2"), { description = "Wallpaper Browser" })
-bind.add(
-	"SUPER + R",
-	hl.dsp.exec_cmd("dms ipc call spotlight toggle"),
-	{ description = "dms ipc call spotlight toggle" }
-)
-bind.add("super + V", hl.dsp.exec_cmd("dms ipc clipboard open"))
+bind.mod("SUPER", {
+	-- { "O", "dms ipc call dankdash wallpaper", { description = "Wallpaper Browser" } },
+	{ "O", "skwd-wall-v2", { description = "Wallpaper Browser" } },
+	{ "R", "dms ipc call spotlight toggle", { description = "dms ipc call spotlight toggle" } },
+	{ "V", "dms ipc clipboard open" },
+})
 
 -- === Window Management ===
-bind.add("super + Q", hl.dsp.window.close(), { dont_inhibit = true })
-bind.add("super + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), { dont_inhibit = true })
-bind.add("super + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
-bind.add("super + SHIFT + T", hl.dsp.window.float({ action = "toggle" }))
-bind.add("super + W", hl.dsp.group.toggle())
-for i = 1, 9 do
-	bind.add("ctrl + alt + " .. i, hl.dsp.group.active({ index = i }))
-end
+bind.mod("SUPER", {
+	{ "Q", hl.dsp.window.close(), { dont_inhibit = true } },
+	{ "F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), { dont_inhibit = true } },
+	{ "W", hl.dsp.group.toggle() },
+	{ "P", bind.sequence({
+		hl.dsp.window.float({ action = "set" }),
+		hl.dsp.window.resize({ x = 720, y = 405 }),
+		hl.dsp.window.pin({ action = "toggle" }),
+		hl.dsp.window.alter_zorder({ mode = "top" }),
+	}) },
+})
 
-bind.add("SUPER + P", function()
-	hl.dispatch(hl.dsp.window.float({
-		action = "set",
-	}))
+bind.mod("SUPER + SHIFT", {
+	{ "F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }) },
+	{ "T", hl.dsp.window.float({ action = "toggle" }) },
+})
 
-	hl.dispatch(hl.dsp.window.resize({
-		x = 720,
-		y = 405,
-	}))
-	hl.dispatch(hl.dsp.window.pin({
-		action = "toggle",
-	}))
-
-	hl.dispatch(hl.dsp.window.alter_zorder({
-		mode = "top",
-	}))
+bind.numbers("CTRL + ALT", 9, function(i)
+	return hl.dsp.group.active({ index = i })
 end)
 
 -- === Audio Controls ===
@@ -75,8 +70,10 @@ bind.group("brightnessctl set", { locked = true, repeating = true }, {
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 -- === Move/resize windows with mainMod + LMB/RMB and dragging ===
-bind.add("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true, description = "Move window" })
-bind.add("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize window" })
+bind.mod("SUPER", {
+	{ "mouse:272", hl.dsp.window.drag(), { mouse = true, description = "Move window" } },
+	{ "mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize window" } },
+})
 
 -- === Screenshots ===
 bind.add("Print", hl.dsp.exec_cmd("HYPRSHOT_DIR=$HOME/Pictures/Screenshots hyprshot -m region"))
