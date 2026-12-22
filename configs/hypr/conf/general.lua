@@ -50,7 +50,7 @@ hl.config({
 	},
 	scrolling = {
 		column_width = 0.6,
-		focus_fit_method = 0,
+		focus_fit_method = 1,
 		follow_focus = 1,
 		wrap_focus = true,
 	},

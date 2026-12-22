@@ -44,6 +44,7 @@ end
 
 bind.mod("SUPER", {
 	{ "I", toggle_scrolling, { description = "Toggle scrolling layout" } },
+	{ "U", hl.dsp.layout("colresize +conf"), { description = "Cycle scrolling column width" } },
 	{ "left", hl.dsp.layout("focus l"), { repeating = true } },
 	{ "right", hl.dsp.layout("focus r"), { repeating = true } },
 	{ "mouse_up", hl.dsp.layout("focus l") },
