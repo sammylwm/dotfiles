@@ -51,6 +51,8 @@ bind.mod("SUPER", {
 	{ "mouse_down", hl.dsp.layout("focus r") },
 	{ "Q", hl.dsp.window.close(), { dont_inhibit = true } },
 	{ "F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), { dont_inhibit = true } },
+	{ "up", hl.dsp.layout("colresize +0.05"), { repeating = true } },
+	{ "down", hl.dsp.layout("colresize -0.05"), { repeating = true } },
 	{ "W", hl.dsp.group.toggle() },
 	{
 		"P",
